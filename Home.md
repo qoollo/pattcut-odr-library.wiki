@@ -1,2 +1,3 @@
-## PattCut object detection and recognition library 
-**Web site: http://pattcut.com/**
+**PattCut object detection and recognition library**
+
+Web site: http://pattcut.com/
