@@ -8,9 +8,12 @@ Here are the reasons why PattCut library might be preferable:
 4. It solves one particular task. So you don't need to link with a large and heavy OpenCV library
 
 
-Performance comparison table:
+### Performance comparison
+Test was performed on image with single face and with size 2282x1283 pixels.
+Classifier: 'haarcascade_frontalface_default.xml'.
+CPU: Core i5-5287U (2.9GHz).
 
               | OpenCV multi-thread | OpenCV single-thread | PattCut
 --------------|---------------------|----------------------|------------
-Same params   | | |
-Same accuracy | | |
+Same params   | 422ms | 802ms | 187ms
+Same accuracy | 422ms | 802ms | 364ms
