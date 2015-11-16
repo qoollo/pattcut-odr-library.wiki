@@ -12,9 +12,9 @@ Here are the reasons why PattCut library might be preferable:
 ### Performance comparison
 Test was performed on image with single face and with size 2282x1283 pixels.
 Classifier: 'haarcascade_frontalface_default.xml'.
-CPU: Core i5-5287U (2.9GHz).
+CPU: Core i5-5287U (2.9GHz), 2 core + 2 HT.
 
               | OpenCV multi-thread | OpenCV single-thread | PattCut
 --------------|---------------------|----------------------|------------
-Same params   | 422ms | 802ms | 187ms
-Same accuracy | 422ms | 802ms | 364ms
+Same params   | 359ms | 761ms | 187ms
+Same accuracy | 359ms | 761ms | 364ms
