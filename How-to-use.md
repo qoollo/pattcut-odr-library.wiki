@@ -26,8 +26,20 @@ pattcut_load_classifier_from_file(ctrl, "classifier.xml", &error_message);
 pattcut_free_error_message(&error_message);
 
 PattCut_RecognitionResult* res = pattcut_perform_recognition_on_image_file(ctrl, "image.jpg", nullptr, 0, -1, -1, -1, -1, &error_message);
-if (res != nullptr && res->best_classifier_id > 0)
-    printf("Recognized\n");
+
+if (res != nullptr)
+{
+	if (res->best_classifier_id > 0)
+		printf("Recognized\n");
+
+	for (int i = 0; i < res->result_per_classifier[0].areas_count; i++)
+	{
+		PattCut_CapturedArea cur_area = res->result_per_classifier[0].areas[i];
+		printf("veracity: %f", cur_area.veracity);
+		printf(", wnd_count: %d", cur_area.merged_window_count);
+		printf(", area: [%d, %d; %d, %d]\n", cur_area.rect_x, cur_area.rect_y, cur_area.rect_width, cur_area.rect_height);
+	}
+}
 
 pattcut_free_error_message(&error_message);
 pattcut_free_recognition_results(&res);
@@ -40,8 +52,18 @@ To use **C++ API** you should include 'pattcut/PattCutCPP.h' header.
 
 Example:
 ```C++
+PattCutLib::RecognitionController controller;
 auto classifier_id = controller.load_classifier_from_file("classifier.xml");
 auto res = controller.perform_recognition("image.jpg");
+
 if (res.best_classifier_id() > 0)
     std::cout << "recognized!" << std::endl;
+
+for (int i = 0; i < res.result_per_classifier(0).areas().size(); i++)
+{
+    auto cur_area = res.result_per_classifier(0).areas(i);
+    std::cout << "veracity: " << cur_area.veracity() <<
+                ", wnd_count: " << cur_area.merged_window_count() <<
+                ", area: [" << cur_area.rect_x() << ", " << cur_area.rect_y() << "; " << cur_area.rect_width() << ", " << cur_area.rect_height() << "]" << std::endl;
+}
 ```
