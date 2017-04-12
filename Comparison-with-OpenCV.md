@@ -14,10 +14,11 @@ Test was performed on image with single face and with size 2282x1283 pixels.
 Classifier: 'haarcascade_frontalface_default.xml'.
 CPU: Core i5-5287U (2.9GHz), 2 core + 2 HT.
 
-              | OpenCV multi-thread | OpenCV single-thread | PattCut
---------------|---------------------|----------------------|------------
-Same params   | 359ms | 761ms | 187ms
-Same accuracy | 359ms | 761ms | 364ms
+
+|              | OpenCV multi-thread | OpenCV single-thread | PattCut    |
+|--------------|---------------------|----------------------|------------|
+|Same params   | 359ms | 761ms | 187ms |
+|Same accuracy | 359ms | 761ms | 364ms |
 
 
 ### Throughput comparison
@@ -25,7 +26,7 @@ Test was performed on image with single face and with size 571x321 pixels.
 Classifier: 'haarcascade_frontalface_default.xml'.
 CPU: Core i5-5287U (2.9GHz), 2 core + 2 HT.
 
-              | OpenCV  | PattCut
---------------|---------|------------
-Same params   | 32.92 images/second/core | 100.715 images/second/core
-Same accuracy | 32.92 images/second/core | 53.436 images/second/core
+|              | OpenCV  | PattCut    |
+|--------------|---------|------------|
+|Same params   | 32.92 images/second/core | 100.715 images/second/core |
+|Same accuracy | 32.92 images/second/core | 53.436 images/second/core  |
